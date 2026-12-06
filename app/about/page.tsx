@@ -5,7 +5,7 @@ import { BookingCta } from "@/components/ui/BookingCta";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { SafeImage } from "@/components/ui/SafeImage";
-import { heroVideos } from "@/data/videos";
+import { heroPosters, heroVideos } from "@/data/videos";
 import { Section, SectionHeading } from "@/components/ui/Section";
 
 export const metadata: Metadata = {
@@ -42,6 +42,7 @@ export default function AboutPage() {
         title="Born from the Sea, Shared with the World"
         description="Mirissa Fishing Adventure invites you to experience Sri Lanka's southern coast the way the locals know it: from the water."
         video={heroVideos.about}
+        videoPoster={heroPosters.about}
       />
 
       <Section className="!py-10 sm:!py-12">

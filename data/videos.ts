@@ -1,13 +1,21 @@
 /**
- * Site videos are hosted on Cloudinary (cloud `racs6pqd`) to keep the repo small.
- * To change a video: upload it to Cloudinary and use its public ID here (the file name without ".mp4").
+ * Hero videos are small (720p, no audio, ~2-5 MB) and served from `public/videos` next to a `-poster.jpg` still,
+ * so they load from the same host as the page. Re-encode before replacing one, e.g.
+ * `ffmpeg -i in.mp4 -an -vf "scale='min(1280,iw)':-2,fps=24" -c:v libx264 -crf 32 -maxrate 1200k -bufsize 2400k -pix_fmt yuv420p -movflags +faststart out.mp4`.
+ * Gallery videos below are still hosted on Cloudinary (cloud `racs6pqd`); use the public ID without ".mp4".
  */
 const cloudinaryVideo = (publicId: string) => `https://res.cloudinary.com/racs6pqd/video/upload/${publicId}.mp4`;
 
 export const heroVideos = {
-  home: cloudinaryVideo("home-hero"),
-  about: cloudinaryVideo("about-hero"),
-  packages: cloudinaryVideo("packages-hero"),
+  home: "/videos/home-hero.mp4",
+  about: "/videos/about-hero.mp4",
+  packages: "/videos/packages-hero.mp4",
+};
+
+export const heroPosters = {
+  home: "/videos/home-hero-poster.jpg",
+  about: "/videos/about-hero-poster.jpg",
+  packages: "/videos/packages-hero-poster.jpg",
 };
 
 /** Gallery videos, in the order they are listed. */

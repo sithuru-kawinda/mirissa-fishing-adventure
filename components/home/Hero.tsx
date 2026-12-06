@@ -3,15 +3,14 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { Container } from "@/components/ui/Section";
-import { heroVideos } from "@/data/videos";
-import { images } from "@/lib/images";
+import { heroPosters, heroVideos } from "@/data/videos";
 import { HeroVideo } from "./HeroVideo";
 
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-navy text-white">
-      <SafeImage src={images.hero} alt="Traditional fishing boats on turquoise water off the coast of Mirissa" priority />
-      <HeroVideo src={heroVideos.home} poster="/videos/home-hero-poster.jpg" />
+      <SafeImage src={heroPosters.home} alt="Traditional fishing boats on turquoise water off the coast of Mirissa" priority />
+      <HeroVideo src={heroVideos.home} poster={heroPosters.home} />
       <div className="absolute inset-0 bg-gradient-to-b from-navy/75 via-navy/45 to-navy/80" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(15,42,29,0.55),transparent_70%)]" />
       <Container className="relative pb-24 pt-32 sm:pt-36">

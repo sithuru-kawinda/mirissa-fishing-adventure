@@ -7,7 +7,7 @@ import { BookingCta } from "@/components/ui/BookingCta";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { packages } from "@/data/packages";
-import { heroVideos } from "@/data/videos";
+import { heroPosters, heroVideos } from "@/data/videos";
 
 export const metadata: Metadata = {
   title: "Fishing Packages",
@@ -25,6 +25,7 @@ export default function PackagesPage() {
         title="Fishing Packages from Mirissa"
         description="Find the trip that fits your time, experience and group, then request your date."
         video={heroVideos.packages}
+        videoPoster={heroPosters.packages}
       />
       <Section tone="sand">
         <PackageGrid items={packages} />

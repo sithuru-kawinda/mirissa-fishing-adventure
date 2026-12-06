@@ -11,6 +11,7 @@ export function PageHero({
   alt,
   imageClassName,
   video,
+  videoPoster,
   lightOverlay,
 }: {
   eyebrow: string;
@@ -21,6 +22,8 @@ export function PageHero({
   imageClassName?: string;
   /** Optional looping background video; `image` is optional; without it the hero is video only (plain navy for reduced motion). */
   video?: string;
+  /** Still frame shown while the video loads (and for reduced motion). Defaults to `image`. */
+  videoPoster?: string;
   /** Use a lighter overlay so the photo shows through; text sits on a soft left-side shade. */
   lightOverlay?: boolean;
 }) {
@@ -31,7 +34,7 @@ export function PageHero({
   return (
     <header className="relative isolate overflow-hidden bg-navy pt-32 pb-16 text-white sm:pt-48 sm:pb-32">
       {image && <SafeImage src={image} alt={alt ?? ""} priority imgClassName={imageClassName} />}
-      {video && <HeroVideo src={video} poster={image} />}
+      {video && <HeroVideo src={video} poster={videoPoster ?? image} />}
       {lightOverlay ? (
         <div className="absolute inset-0 bg-gradient-to-r from-navy/70 via-navy/25 to-transparent" />
       ) : (
