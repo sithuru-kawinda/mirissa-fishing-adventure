@@ -10,7 +10,7 @@ const tiles = [
   { src: images.privateCharter, alt: "Guests in life jackets beside our boat on the beach", pos: "" },
   { src: images.catchGuide, alt: "Our guide holding a giant trevally beside the boat", pos: "" },
   { src: images.catchReef, alt: "A yellow reef fish just caught", pos: "" },
-  { src: "/images/family-on-beach.png", alt: "A family in life jackets on the beach with our guide beside the boat", pos: "" },
+  { src: "/images/family-on-beach.webp", alt: "A family in life jackets on the beach with our guide beside the boat", pos: "" },
 ];
 
 export function ExperienceGallery() {

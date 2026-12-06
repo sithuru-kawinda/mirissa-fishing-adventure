@@ -30,7 +30,7 @@ export default function FaqPage() {
         eyebrow="FAQ"
         title="Frequently Asked Questions"
         description="Everything you might want to know before heading out to sea."
-        image="/faq-hero-sunset.png"
+        image="/faq-hero-sunset.webp"
         alt="Fishing rods on the stern of a boat leaving a wake at sunset"
       />
       <Section tone="sand" className="!py-10 sm:!py-12">

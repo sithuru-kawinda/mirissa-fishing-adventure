@@ -21,7 +21,7 @@ export function Footer() {
       <Container className="grid gap-10 py-12 sm:grid-cols-2 sm:py-16 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <Link href="/" className="inline-block" aria-label={`${site.name} home`}>
-            <Image src="/logo-transparent.png" alt={site.name} width={1342} height={908} className="h-24 w-auto" />
+            <Image src="/logo-transparent.webp" alt={site.name} width={1342} height={908} className="h-24 w-auto" />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
             {site.tagline}. Friendly local crew, unforgettable days on the water.

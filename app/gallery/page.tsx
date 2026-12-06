@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ogImage } from "@/lib/site";
 import { AutoPlayVideo } from "@/components/gallery/AutoPlayVideo";
 import { BookingCta } from "@/components/ui/BookingCta";
@@ -27,9 +28,16 @@ function GalleryColumns({ items, count, className }: { items: GalleryItem[]; cou
                 {item.kind === "video" ? (
                   <AutoPlayVideo src={item.src} label={item.alt} />
                 ) : (
-                  // Plain <img> keeps each photo's original proportions without cropping.
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.src} alt={item.alt} loading="lazy" decoding="async" className="block h-auto w-full" />
+                  // Width/height keep each photo's original proportions without cropping.
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width ?? 1200}
+                    height={item.height ?? 900}
+                    sizes="(min-width: 1024px) 25vw, 50vw"
+                    quality={60}
+                    className="block h-auto w-full"
+                  />
                 )}
               </figure>
             </Reveal>
@@ -40,15 +48,15 @@ function GalleryColumns({ items, count, className }: { items: GalleryItem[]; cou
   );
 }
 
-export default function GalleryPage() {
-  const galleryItems = getGalleryItems();
+export default async function GalleryPage() {
+  const galleryItems = await getGalleryItems();
   return (
     <>
       <PageHero
         eyebrow="Gallery"
         title="Moments from the Water"
         description="Sunrise departures, open horizons and the quiet thrill of a line going taut."
-        image="/gallery-hero.png"
+        image="/gallery-hero.webp"
         alt="Three anglers relaxing on the stern of a fishing boat with rods set"
       />
       <Section tone="sand">

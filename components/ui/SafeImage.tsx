@@ -34,7 +34,7 @@ export function SafeImage({ src, alt, sizes = "100vw", priority, className, imgC
           alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={priority}
           onError={() => setFailed(true)}
           className={cn("object-cover", imgClassName)}
         />

@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400, // 31 days: photos rarely change, so optimized copies stay cached
+    qualities: [60, 75],
     remotePatterns: [
       // `search` is omitted on purpose: image URLs carry crop/format query params.
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-*" },

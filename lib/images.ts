@@ -24,5 +24,5 @@ export const images = {
   catchGuide: "/images/WhatsApp%20Image%202026-11-06%20at%2009.24.06.jpeg", // own photo: guide with a giant trevally
   catchReef: "/images/WhatsApp%20Image%202026-11-06%20at%2009.24.08.jpeg", // own photo: yellow reef fish
   catchGuest: "/images/WhatsApp%20Image%202026-11-06%20at%2009.25.09.jpeg", // own photo: smiling guest with a catch
-  crew: "/team/crew.png", // own photo: the three crew members with their catch
+  crew: "/team/crew.webp", // own photo: the three crew members with their catch
 } as const;

@@ -21,7 +21,7 @@ export default function TeamPage() {
         eyebrow="Our Team"
         title="Meet Your Crew"
         description="Local people, local knowledge and a shared love of the ocean."
-        image="/team/team-hero-reel.png"
+        image="/team/team-hero-reel.webp"
         alt="Hands gripping a fishing rod and gold reel at sunset over the sea"
       />
       <Section>

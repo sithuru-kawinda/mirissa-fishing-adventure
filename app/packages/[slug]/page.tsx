@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { TopicAccordion } from "@/components/packages/TopicAccordion";
 import { WhatToBring } from "@/components/packages/WhatToBring";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { BookingCta } from "@/components/ui/BookingCta";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
@@ -12,6 +13,7 @@ import { transfer } from "@/data/extras";
 import { getPackage, packages } from "@/data/packages";
 import { foreignVisitorInfo, getTopics, type TopicId } from "@/data/packageTopics";
 import { extraPassengers, paymentMethods, ratesNote } from "@/data/rates";
+import { breadcrumbJsonLd, packageJsonLd } from "@/lib/seo";
 import { ogImage } from "@/lib/site";
 import { packagePrice } from "@/lib/utils";
 import type { FishingPackage } from "@/types";
@@ -108,7 +110,7 @@ export async function generateMetadata({ params }: PageProps<"/packages/[slug]">
     title: pkg.name,
     description: pkg.shortDescription,
     alternates: { canonical: `/packages/${pkg.slug}` },
-    openGraph: { title: `${pkg.name} | Mirissa Fishing Adventure`, description: pkg.shortDescription, images: [ogImage] },
+    openGraph: { title: `${pkg.name} | Mirissa Fishing Adventure`, description: pkg.shortDescription, url: `/packages/${pkg.slug}`, images: [ogImage] },
   };
 }
 
@@ -122,6 +124,14 @@ export default async function PackageDetailPage({ params }: PageProps<"/packages
 
   return (
     <>
+      <JsonLd data={packageJsonLd(pkg)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Packages", path: "/packages" },
+          { name: pkg.name, path: `/packages/${pkg.slug}` },
+        ])}
+      />
       <PageHero
         eyebrow="Fishing Package"
         title={pkg.name}

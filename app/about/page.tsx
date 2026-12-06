@@ -66,7 +66,7 @@ export default function AboutPage() {
           <Reveal delay={0.1}>
             <div className="relative mx-auto aspect-[4/3] max-w-md overflow-hidden rounded-3xl shadow-xl shadow-navy/15 lg:max-w-none">
               <SafeImage
-                src="/about-story.png"
+                src="/about-story.webp"
                 alt="A family in life jackets on the beach with our guide beside the boat"
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 imgClassName="object-top"

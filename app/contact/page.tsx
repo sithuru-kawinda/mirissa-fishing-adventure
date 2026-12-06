@@ -19,7 +19,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Let's Plan Your Day on the Water"
         description="Questions about trips, dates or groups? Send us a message and we'll help."
-        image="/contact-hero.png"
+        image="/contact-hero.webp"
         alt="A fishing boat in the turquoise bay at Mirissa beach, framed by palm trees"
       />
       <Section tone="sand" className="!py-10 sm:!py-12">

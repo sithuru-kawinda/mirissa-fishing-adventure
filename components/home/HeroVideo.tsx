@@ -23,7 +23,7 @@ export function HeroVideo({ src, poster }: { src: string; poster?: string }) {
       muted
       loop
       playsInline
-      preload="auto"
+      preload="metadata"
       aria-hidden
       className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
     />

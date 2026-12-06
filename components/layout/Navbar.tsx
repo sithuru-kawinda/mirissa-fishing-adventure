@@ -43,11 +43,11 @@ export function Navbar() {
       <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link href="/" className="block" aria-label={`${site.name} home`}>
           <Image
-            src="/logo-transparent.png"
+            src="/logo-transparent.webp"
             alt={site.name}
             width={1342}
             height={908}
-            priority
+            preload
             className={cn("w-auto drop-shadow-lg transition-all duration-300", solid ? "h-14 sm:h-16" : "h-14 sm:h-24")}
           />
         </Link>
@@ -103,7 +103,7 @@ export function Navbar() {
           >
             <div className="mb-4 flex items-center justify-between">
               <Link href="/" aria-label={`${site.name} home`}>
-                <Image src="/logo-transparent.png" alt="" width={1342} height={908} className="h-12 w-auto" />
+                <Image src="/logo-transparent.webp" alt="" width={1342} height={908} className="h-12 w-auto" />
               </Link>
               <button
                 type="button"

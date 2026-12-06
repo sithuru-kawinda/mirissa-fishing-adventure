@@ -1,11 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
+import sharp from "sharp";
 import { galleryVideos } from "./videos";
 
 export type GalleryItem = {
   kind: "image" | "video";
   src: string;
   alt: string;
+  /** Intrinsic size of photos, so the page can reserve space and serve resized copies. */
+  width?: number;
+  height?: number;
 };
 
 const IMAGE_EXT = /\.(jpe?g|png|webp|avif|gif)$/i;
@@ -26,17 +30,16 @@ function mulberry32(seed: number) {
  */
 const SEED = 7;
 
-export function getGalleryItems(): GalleryItem[] {
+export async function getGalleryItems(): Promise<GalleryItem[]> {
+  "use cache";
   const dir = path.join(process.cwd(), "public", "images");
-  const items = fs
-    .readdirSync(dir)
-    .filter((f) => IMAGE_EXT.test(f))
-    .sort()
-    .map((file): GalleryItem => ({
-      kind: "image",
-      src: `/images/${encodeURIComponent(file)}`,
-      alt: "Photo from a Mirissa fishing trip",
-    }));
+  const files = fs.readdirSync(dir).filter((f) => IMAGE_EXT.test(f)).sort();
+  const items = await Promise.all(
+    files.map(async (file): Promise<GalleryItem> => {
+      const { width, height } = await sharp(path.join(dir, file)).metadata();
+      return { kind: "image", src: `/images/${encodeURIComponent(file)}`, alt: "Photo from a Mirissa fishing trip", width, height };
+    }),
+  );
   const videos = galleryVideos.map((src): GalleryItem => ({ kind: "video", src, alt: "Video from a Mirissa fishing trip" }));
 
   const rand = mulberry32(SEED);
