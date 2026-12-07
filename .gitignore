@@ -54,3 +54,6 @@ out/
 *.wmv
 *.flv
 *.m4v
+
+# ...except the site hero videos, which are served from public/videos and must be deployed
+!/public/videos/*.mp4
