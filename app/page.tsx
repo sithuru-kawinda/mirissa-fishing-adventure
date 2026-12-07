@@ -7,11 +7,20 @@ import { TargetSpecies } from "@/components/home/TargetSpecies";
 import { Testimonials } from "@/components/home/Testimonials";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { BookingCta } from "@/components/ui/BookingCta";
-import { site } from "@/lib/site";
+import { ogImage, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} | Fishing Trips in Mirissa, Sri Lanka` },
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    locale: "en_US",
+    title: `${site.name} | Fishing Trips in Mirissa, Sri Lanka`,
+    description: site.description,
+    images: [ogImage],
+  },
 };
 
 export default function Home() {

@@ -16,6 +16,17 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-*" },
     ],
   },
+  // Permanent (308) www -> apex redirect. Only matches the www host, so the apex can never loop.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.mirissafishingadventure.com" }],
+        destination: "https://mirissafishingadventure.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     root: process.cwd(),
     rules: {

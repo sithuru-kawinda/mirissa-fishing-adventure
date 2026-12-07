@@ -14,7 +14,7 @@ export function businessJsonLd() {
     description: site.description,
     url: site.url,
     image: abs("/opengraph-image.jpg"),
-    logo: abs("/logo-transparent.webp"),
+    logo: abs("/logo.png"),
     telephone: site.contact.phone,
     email: site.contact.email,
     address: {

@@ -1,13 +1,16 @@
 import type { NavItem } from "@/types";
 
+/** The one canonical public origin (non-www). Every canonical, Open Graph, sitemap and robots URL derives from it. */
+const CANONICAL_URL = "https://mirissafishingadventure.com";
+
 /**
  * Public address of the site, used for absolute links in social-sharing tags, the sitemap and robots.txt.
- * Set NEXT_PUBLIC_SITE_URL (e.g. https://yourdomain.com) on the host; failing that, use the address the host provides.
+ * NEXT_PUBLIC_SITE_URL may override it, but a `www.` host is normalised away so the canonical stays non-www.
+ * Local development uses localhost; every deployment (including previews) points at the canonical domain.
  */
 function siteUrl() {
-  const e = process.env;
-  const host = e.VERCEL_PROJECT_PRODUCTION_URL ?? e.VERCEL_URL;
-  const url = e.NEXT_PUBLIC_SITE_URL || (host ? `https://${host}` : e.URL || e.DEPLOY_PRIME_URL) || "http://localhost:3000";
+  const fallback = process.env.NODE_ENV === "development" ? "http://localhost:3000" : CANONICAL_URL;
+  const url = (process.env.NEXT_PUBLIC_SITE_URL || fallback).replace("//www.", "//");
   return url.replace(/\/+$/, "");
 }
 
